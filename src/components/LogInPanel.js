@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import './LoginPanel.css';
 
-const LoginPanel = () => {
+const LogInPanel = () => {
   const [isActive, setIsActive] = useState(false);
 
   // Login states
@@ -34,9 +34,10 @@ const LoginPanel = () => {
       
       // 👇 CRITICAL FIX: Prepend 'Bearer ' before saving the token
       localStorage.setItem('token', `Bearer ${token}`);
+      localStorage.setItem('role', userRole); 
 
       if (userRole === 'admin') {
-        window.location.href = '/admin-dashboard';
+        window.location.href = '/admin/products';
       } else {
         window.location.href = '/';
       }
@@ -178,4 +179,4 @@ const LoginPanel = () => {
   );
 };
 
-export default LoginPanel;
+export default LogInPanel;

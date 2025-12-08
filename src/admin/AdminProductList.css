@@ -1,0 +1,52 @@
+.product-table-wrapper {
+  width: 100%;
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0px 3px 6px rgba(0,0,0,0.1);
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.table-header, .product-row {
+  display: grid;
+  grid-template-columns: 80px 1.5fr 1fr 1fr 120px;
+  align-items: center;
+}
+
+.table-header {
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 5;
+  padding: 14px 20px;
+}
+
+.product-row {
+  background: #F5F5F5;
+  margin: 10px 0;
+  border-radius: 16px;
+  padding: 16px 20px;
+  transition: transform 0.15s ease;
+}
+
+.product-row:hover {
+  transform: translateY(-3px);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+.edit-icon {
+  cursor: pointer;
+  color: #1E40AF;
+}
+
+.delete-icon {
+  cursor: pointer;
+  color: #DC2626;
+}

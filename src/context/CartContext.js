@@ -9,7 +9,7 @@ export const CartProvider = ({ children }) => {
     
     // 💡 FIX: Retrieve the token and create the required Authorization header value
     const rawToken = localStorage.getItem("token");
-    const token = rawToken ? `Bearer ${rawToken}` : null; // Add Bearer prefix or null if no token
+    const token = rawToken ? `${rawToken}` : null; // Add Bearer prefix or null if no token
 
     // This function fetches the cart state from the backend
     const fetchCart = async () => {

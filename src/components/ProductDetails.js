@@ -6,6 +6,10 @@ import "./ProductDetails.css";
 const API_BASE_URL =
   process.env.REACT_APP_API_BASE_URL || "http://localhost:8082";
 
+// Define the Base64 SVG for "No Image" once
+const NO_IMAGE_URL =
+  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk5vIEltYWdlPC90ZXh0Pjwvc3ZnPg==";
+
 function ProductDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -15,9 +19,15 @@ function ProductDetails() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // 🔑 MODIFICATION 1: Update getImageUrl to handle null/empty imagePath
   const getImageUrl = (imagePath) => {
-    if (!imagePath) return null;
+    // If the imagePath is null, undefined, or an empty string, return the default SVG
+    if (!imagePath) return NO_IMAGE_URL; 
+    
+    // If it's a full URL, use it directly
     if (/^https?:\/\//i.test(imagePath)) return imagePath;
+    
+    // Handle relative paths
     const cleaned = imagePath.replace(/^\/+/, "");
     if (cleaned.startsWith("storage/")) {
       return `${API_BASE_URL}/${cleaned}`;
@@ -58,7 +68,8 @@ function ProductDetails() {
     addToCart({
       id: product.id,
       name: product.name,
-      image: getImageUrl(product.image),
+      // The image will be the default if product.image is null
+      image: getImageUrl(product.image), 
       price: parseFloat(product.price),
       quantity: 1,
     });
@@ -70,7 +81,8 @@ function ProductDetails() {
     addToCart({
       id: product.id,
       name: product.name,
-      image: getImageUrl(product.image),
+      // The image will be the default if product.image is null
+      image: getImageUrl(product.image), 
       price: parseFloat(product.price),
       quantity: 1,
     });
@@ -81,7 +93,8 @@ function ProductDetails() {
           {
             id: product.id,
             name: product.name,
-            image: getImageUrl(product.image),
+            // The image will be the default if product.image is null
+            image: getImageUrl(product.image), 
             price: parseFloat(product.price),
             quantity: 1,
           },
@@ -119,9 +132,14 @@ function ProductDetails() {
               className="product-detail-image"
               src={getImageUrl(product.image)}
               alt={product.name}
+              // 🔑 MODIFICATION 2: We can simplify or remove onError now
+              // If getImageUrl fails, this will still catch network errors.
               onError={(e) => {
-                e.target.src =
-                  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM2NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk5vIEltYWdlPC90ZXh0Pjwvc3ZnPg==";
+                // Only change src if the current src is not already the NO_IMAGE_URL 
+                // to prevent infinite loops on a network failure for the default image.
+                if (e.target.src !== NO_IMAGE_URL) {
+                    e.target.src = NO_IMAGE_URL;
+                }
               }}
             />
           </div>
