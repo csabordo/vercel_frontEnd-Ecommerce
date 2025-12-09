@@ -38,14 +38,14 @@ function HomePage() {
   const handleProductClick = (id) => navigate(`/product/${id}`);
 
   if (loading) return <div className="homepage">Loading featured products...</div>;
-  if (error) return <div className="homepage error">{error}</div>;
+  if (error) return <div className="homepage error" style={{padding: '40px', textAlign: 'center'}}>{error}</div>;
 
   return (
     <div className="homepage">
       <div
         className="main-banner"
         style={{
-          backgroundImage: 'url(/images/banner.webp)',
+          backgroundImage: `url("${getImagePath("storage/products/banner.jpg")}")`,
         }}
       >
         <div className="banner-button-container">
@@ -58,26 +58,29 @@ function HomePage() {
       <section className="featured-section">
         <h2>FEATURED PRODUCTS</h2>
         <div className="product-grid">
-          {featuredProducts.map((product) => (
-            <div
-              key={product.id}
-              className="product-card"
-              onClick={() => handleProductClick(product.id)}
-            >
-              <div className="product-image-wrapper">
-                <img
-                  src={getImagePath(product.image)}
-                  alt={product.name}
-                  onError={(e) => {
-                    e.target.src =
-                      "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM5OTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlByb2R1Y3QgTm8gSW1hZ2U8L3RleHQ+PC9zdmc+";
-                  }}
-                />
+          {featuredProducts.map((product) => {
+            const isOutOfStock = product.stock === 0;
+            return (
+              <div
+                key={product.id}
+                className={`product-card ${isOutOfStock ? 'oos' : ''}`}
+                onClick={() => !isOutOfStock && handleProductClick(product.id)}
+              >
+                <div className="product-image-wrapper">
+                  <img
+                    src={getImagePath(product.image)}
+                    alt={product.name}
+                    onError={(e) => {
+                      e.target.src = "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTQiIGZpbGw9IiM5OTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPlByb2R1Y3QgTm8gSW1hZ2U8L3RleHQ+PC9zdmc+";
+                    }}
+                  />
+                </div>
+                <div className="product-name">{product.name}</div>
+                <div className="product-price">{formatPrice(product.price)}</div>
+                {isOutOfStock && <div className="out-of-stock">OUT OF STOCK</div>}
               </div>
-              <div className="product-name">{product.name}</div>
-              <div className="product-price">{formatPrice(product.price)}</div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>

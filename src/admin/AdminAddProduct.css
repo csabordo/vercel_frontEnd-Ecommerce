@@ -1,0 +1,142 @@
+/* Backdrop for modal */
+.edit-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+}
+
+/* Modal Card */
+.edit-modal-card {
+  background: #fff;
+  border-radius: 12px;
+  width: 500px;
+  max-width: 90%;
+  padding: 25px;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Close button */
+.edit-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #333;
+  transition: 0.2s;
+}
+.edit-modal-close:hover {
+  color: #ff7a00;
+}
+
+/* Title */
+.addproduct-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Form grid */
+.addproduct-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+/* Input groups */
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+.input-group label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #333;
+}
+.input-group input,
+.input-group textarea {
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border 0.2s;
+}
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: #ff7a00;
+}
+
+/* Checkbox style */
+.input-group input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #ff7a00;
+}
+
+/* Upload section */
+.upload-group {
+  display: flex;
+  flex-direction: column;
+}
+.upload-label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #333;
+}
+.custom-file-upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px dashed #ccc;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+.custom-file-upload:hover {
+  border-color: #ff7a00;
+}
+.custom-file-upload input[type="file"] {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* Add product button */
+.addproduct-btn {
+  background: #ff7a00;
+  color: white;
+  border: none;
+  padding: 10px 0;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.addproduct-btn:hover {
+  background: #ff9a3c;
+}
+.addproduct-btn:disabled {
+  cursor: not-allowed;
+  background: #ff7a00;
+  opacity: 0.6;
+}

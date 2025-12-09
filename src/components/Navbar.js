@@ -1,25 +1,17 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 import { FaShoppingCart, FaUser, FaBars, FaTimes } from "react-icons/fa";
 
-const Navbar = () => {
-  const [menuOpen, setMenuOpen] = useState(false);
+const Navbar = ({ search = "", setSearch = () => {} }) => {
+  const [menuOpen, setMenuOpen] = React.useState(false);
   const navigate = useNavigate();
 
   const toggleMenu = () => setMenuOpen(!menuOpen);
   const closeMenu = () => setMenuOpen(false);
 
-  // Check if user is logged in (has token)
   const isLoggedIn = !!localStorage.getItem("token");
-
-  const handleUserClick = () => {
-    if (isLoggedIn) {
-      navigate("/profile"); // redirect to profile page
-    } else {
-      navigate("/login"); // redirect to login page if not logged in
-    }
-  };
+  const handleUserClick = () => navigate(isLoggedIn ? "/profile" : "/login");
 
   return (
     <div className="nav-outer">
@@ -28,39 +20,61 @@ const Navbar = () => {
           <span>e</span>Store
         </Link>
 
-        {/* Navigation Links */}
+        {/* 
+          --- NAVIGATION LINKS (Used for mobile/dropdown) ---
+          Note: Fixed class name syntax from quotes to backticks.
+        */}
         <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <li>
-            <Link to="/" onClick={closeMenu}>HOME</Link>
+          <li><Link to="/" onClick={closeMenu}>HOME</Link></li>
+          <li><Link to="/categories" onClick={closeMenu}>PRODUCTS</Link></li>
+          
+          {/* New: Profile Link in the dropdown (mobile-only-link) */}
+          <li className="mobile-only-link">
+            <Link to={isLoggedIn ? "/profile" : "/login"} onClick={closeMenu}>
+              <FaUser style={{marginRight: '8px'}} />
+              {isLoggedIn ? "PROFILE" : "LOGIN"}
+            </Link>
           </li>
-          <li>
-            <Link to="/categories" onClick={closeMenu}>CATEGORIES</Link>
+          
+          {/* New: Cart Link in the dropdown (mobile-only-link) */}
+          <li className="mobile-only-link">
+            <Link to="/cart" onClick={closeMenu}>
+              <FaShoppingCart style={{marginRight: '8px'}} />
+              CART
+            </Link>
           </li>
         </ul>
 
-        {/* Right Icons */}
         <div className="nav-right">
           <div className="search-pill">
-            <input type="text" placeholder=" " aria-label="search" />
+            <input
+              type="text"
+              placeholder="Search products..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
           </div>
 
-          {/* User icon */}
-          <div
-            className="icon-circle"
-            title={isLoggedIn ? "Profile" : "Account"}
-            onClick={handleUserClick}
-          >
-            <FaUser />
-          </div>
+          {/* 
+            --- ICON SECTION: Hidden when menuOpen is true (mobile dropdown is active) ---
+          */}
+          {!menuOpen && (
+            <>
+              {/* Desktop/Tablet User Icon */}
+              <div className="icon-circle desktop-icon" title={isLoggedIn ? "Profile" : "Account"} onClick={handleUserClick}>
+                <FaUser />
+              </div>
 
-          {/* Cart icon */}
-          <div className="icon-section">
-            <Link to="/cart" className="icon-circle" title="Cart">
-              <FaShoppingCart />
-            </Link>
-          </div>
+              {/* Desktop/Tablet Cart Icon */}
+              <div className="icon-section desktop-icon">
+                <Link to="/cart" className="icon-circle" title="Cart">
+                  <FaShoppingCart />
+                </Link>
+              </div>
+            </>
+          )}
 
-          {/* Hamburger Menu for Mobile */}
+          {/* Hamburger Icon */}
           <div className="hamburger-icon" onClick={toggleMenu}>
             {menuOpen ? <FaTimes /> : <FaBars />}
           </div>

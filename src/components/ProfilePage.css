@@ -1,24 +1,111 @@
-.profile-container {
-  max-width: 600px;
+/* Main page container */
+.profile-page {
+  max-width: 700px;
   margin: 40px auto;
-  padding: 20px;
-  background-color: #fdfdfd;
-  border-radius: 10px;
-  box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+  padding: 25px;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
   font-family: Arial, sans-serif;
 }
 
-.profile-info p {
-  font-size: 18px;
+.profile-page h1 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: 800;
+}
+
+.profile-page p {
+  font-size: 16px;
   margin: 8px 0;
 }
 
-.cart-list {
+/* Shipping Information Section */
+.shipping-info {
+  margin-top: 30px;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+
+.shipping-info h2 {
+  margin-bottom: 15px;
+  font-size: 22px;
+}
+
+.shipping-info label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.shipping-info input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 12px;
+  font-size: 15px;
+  outline: none;
+}
+
+.shipping-info input:focus {
+  border-color: #ff7a00;
+}
+
+/* Cart Section */
+.cart-info {
+  margin-top: 30px;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+
+.cart-info h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.cart-info ul {
   list-style-type: none;
   padding: 0;
 }
 
-.cart-list li {
-  padding: 10px;
+.cart-info li {
+  padding: 10px 0;
   border-bottom: 1px solid #ddd;
+}
+
+/* Buttons */
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  margin-right: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.2s ease-in-out;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.logout-btn {
+  margin-top: 25px;
+  background-color: #e63946;
+  color: white;
+  font-weight: bold;
+}
+
+.shipping-info button:first-of-type {
+  background-color: #ff7a00;
+  color: #fff;
+}
+
+.shipping-info button:last-of-type {
+  background-color: #cccccc;
+  color: #000;
 }

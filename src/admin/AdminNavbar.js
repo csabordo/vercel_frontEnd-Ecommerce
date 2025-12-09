@@ -9,10 +9,13 @@ export default function AdminNavbar() {
   return (
     <div className="admin-nav-outer">
       <div className="admin-nav-inner">
+        
+        {/* Logo */}
         <Link to="/admin/products" className="admin-logo">
           <span>e</span>Store Admin
         </Link>
 
+        {/* Nav links */}
         <ul className="admin-nav-links">
           <li>
             <Link
@@ -32,10 +35,12 @@ export default function AdminNavbar() {
           </li>
         </ul>
 
+        {/* Right Side Icons */}
         <div className="admin-nav-right">
           <div className="admin-search-pill">
             <input type="text" placeholder="Search products..." />
           </div>
+
           <Link to="/admin/account" className="admin-icon-circle" title="Admin Account">
             <FaUser />
           </Link>

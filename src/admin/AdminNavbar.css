@@ -1,68 +1,75 @@
+/* OUTER NAVBAR */
 .admin-nav-outer {
   width: 100%;
-  background: #000; /* dark navbar */
+  background: #000;
   color: #fff;
   position: sticky;
   top: 0;
-  z-index: 100;
-  height: auto;
+  z-index: 120;
   padding: 10px 0;
 }
 
+/* INNER CONTAINER */
 .admin-nav-inner {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 20px;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
+/* LOGO */
 .admin-logo {
   font-size: 22px;
   font-weight: bold;
-  color: #FF7E0D;
+  color: #ff7e0d;
   text-decoration: none;
 }
 
 .admin-logo span {
-  color: #FF7E0D;
+  color: #ff7e0d;
 }
 
+/* NAV LINKS */
 .admin-nav-links {
   display: flex;
   gap: 20px;
   list-style: none;
-  margin: 0;
   padding: 0;
+  margin: 0;
 }
 
 .admin-nav-links li a {
-  color: #fff;
+  color: white;
   font-weight: 500;
   text-decoration: none;
+  transition: 0.2s;
 }
 
 .admin-nav-links li a:hover {
-  color: #FF7E0D;
+  color: #ff7e0d;
 }
 
-.admin-nav-links li a.active-link {
-  color: #FF7E0D;
+/* ACTIVE LINK */
+.active-link {
+  color: #ff7e0d !important;
   font-weight: 700;
-  border-bottom: 2px solid #FF7E0D;
+  border-bottom: 2px solid #ff7e0d;
   padding-bottom: 2px;
 }
 
-
+/* RIGHT SIDE */
 .admin-nav-right {
   display: flex;
   align-items: center;
   gap: 15px;
 }
 
+/* SEARCH BAR */
 .admin-search-pill {
-  background: #E1E1E1;
+  background: #e1e1e1;
   border-radius: 20px;
   padding: 3px 10px;
   display: flex;
@@ -77,14 +84,17 @@
   width: 180px;
 }
 
+/* USER ICON */
 .admin-icon-circle {
+  width: 36px;
+  height: 36px;
+  background: #ff7e0d;
+  border-radius: 50%;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #FF7E0D;
-  color: #fff;
-  border-radius: 50%;
-  width: 36px;
-  height: 36px;
+
+  color: white;
   cursor: pointer;
 }

@@ -24,6 +24,7 @@
   letter-spacing: 0.5px;
   cursor: pointer;
   color: #000000;
+  text-decoration: none; /* ← removes underline */
 }
 
 .logo span {
@@ -68,6 +69,11 @@
 
 .nav-links a:hover {
   color: #ff7a00;
+}
+
+/* Hide mobile-only links on desktop */
+.nav-links li.mobile-only-link {
+  display: none;
 }
 
 /* Right area: search and icons */
@@ -148,6 +154,7 @@
     opacity: 0;
     pointer-events: none;
     transform: translateY(-10px);
+    transition: all 0.3s ease;
   }
 
   .nav-links.active {
@@ -161,7 +168,18 @@
     text-align: center;
   }
 
+  /* Show mobile-only links inside dropdown */
+  .nav-links li.mobile-only-link {
+    display: flex;
+    justify-content: center;
+  }
+
   .hamburger-icon {
     display: block;
+  }
+
+  /* Hide desktop icons on mobile */
+  .desktop-icon {
+    display: none;
   }
 }

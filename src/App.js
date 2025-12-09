@@ -1,5 +1,12 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+  Navigate
+} from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import HomePage from "./components/HomePage";
 import Categories from "./components/Categories";
@@ -16,11 +23,11 @@ import AdminEditProduct from "./admin/AdminEditProduct";
 import { CartProvider } from "./context/CartContext";
 import "./App.css";
 
-// Layout wrapper to hide navbar on admin pages
+// Layout wrapper to hide Navbar on admin pages
 function AppLayout() {
   const location = useLocation();
 
-  // Hide navbar on admin pages
+  // Hide Navbar for admin pages only
   const hideNavbar = location.pathname.startsWith("/admin");
 
   return (
@@ -37,50 +44,50 @@ function AppLayout() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
 
-        {/* ADMIN ROUTES */}
-        <Route 
-          path="/admin/products" 
+        {/* ADMIN ROUTES (PROTECTED) */}
+        <Route
+          path="/admin/products"
           element={
             <AdminRoute>
               <AdminProductList />
             </AdminRoute>
-          } 
+          }
         />
-        <Route 
-          path="/admin/products/add" 
+
+        <Route
+          path="/admin/products/add"
           element={
             <AdminRoute>
               <AdminAddProduct />
             </AdminRoute>
-          } 
+          }
         />
-        <Route 
-          path="/admin/products/edit/:id" 
+
+        <Route
+          path="/admin/products/edit/:id"
           element={
             <AdminRoute>
               <AdminEditProduct />
             </AdminRoute>
-          } 
+          }
         />
       </Routes>
     </div>
   );
 }
 
-// Component to protect admin routes
+// Protect admin pages
 function AdminRoute({ children }) {
   const token = localStorage.getItem("token");
   const role = localStorage.getItem("role");
 
-  // Redirect to login if not admin
   if (!token || role !== "admin") {
     return <Navigate to="/login" replace />;
   }
-
   return children;
 }
 
-// Main App component
+// Wrap everything with Router + CartProvider
 export default function App() {
   return (
     <CartProvider>

@@ -1,52 +1,86 @@
-.product-table-wrapper {
-  width: 100%;
-  background: #fff;
+/* Full-screen admin panel */
+.admin-main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
   padding: 20px;
-  border-radius: 16px;
-  box-shadow: 0px 3px 6px rgba(0,0,0,0.1);
-  max-height: 520px;
+  background: #f5f6fa;
+  font-family: Arial, sans-serif;
+}
+
+/* Controls */
+.table-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.admin-search {
+  padding: 8px 12px;
+  font-size: 16px;
+  width: 300px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.add-product-btn {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.add-product-btn:hover {
+  background-color: #45a049;
+}
+
+/* Table wrapper with scroll */
+.product-table-wrapper {
+  flex: 1;
   overflow-y: auto;
 }
 
-.table-header, .product-row {
-  display: grid;
-  grid-template-columns: 80px 1.5fr 1fr 1fr 120px;
-  align-items: center;
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-.table-header {
+.product-table th,
+.product-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.product-table th {
+  background-color: #f0f0f0;
   font-weight: bold;
-  position: sticky;
-  top: 0;
-  background: #fff;
-  z-index: 5;
-  padding: 14px 20px;
 }
 
-.product-row {
-  background: #F5F5F5;
-  margin: 10px 0;
-  border-radius: 16px;
-  padding: 16px 20px;
-  transition: transform 0.15s ease;
-}
-
-.product-row:hover {
-  transform: translateY(-3px);
+.product-table tr:hover {
+  background-color: #f9f9f9;
 }
 
 .actions {
   display: flex;
+  gap: 10px;
   justify-content: flex-end;
-  gap: 15px;
 }
 
 .edit-icon {
+  color: #3498db;
   cursor: pointer;
-  color: #1E40AF;
 }
 
 .delete-icon {
+  color: #e74c3c;
   cursor: pointer;
-  color: #DC2626;
 }

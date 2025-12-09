@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-
+import "./AdminAddProduct.css"
 const API_BASE_URL = "http://localhost:8082";
 
 export default function AdminAddProduct({ isOpen, onClose, onCreated }) {

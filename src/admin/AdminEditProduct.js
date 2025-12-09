@@ -1,7 +1,7 @@
-// AdminEditProduct.js
-
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+
+const API_BASE_URL = "http://localhost:8082";
 
 export default function AdminEditProduct({ isOpen, onClose, product, onUpdated }) {
   const [formData, setFormData] = useState({
@@ -13,7 +13,7 @@ export default function AdminEditProduct({ isOpen, onClose, product, onUpdated }
   const [loading, setLoading] = useState(false);
   const [image, setImage] = useState(null);
 
-  const token = localStorage.getItem("token"); // token
+  const token = localStorage.getItem("token");
 
   // Load product data when modal opens
   useEffect(() => {
@@ -35,29 +35,34 @@ export default function AdminEditProduct({ isOpen, onClose, product, onUpdated }
   };
 
   const handleUpdate = async () => {
+    const numericPrice = parseFloat(formData.price);
+    if (!formData.name || !numericPrice || numericPrice <= 0) {
+      return alert("Product name and a positive price are required.");
+    }
+
     setLoading(true);
 
     try {
       const data = new FormData();
-      // FIX: Use method spoofing for Laravel PUT requests with file uploads
-      data.append("_method", "PUT"); 
 
+      // Use method spoofing for Laravel PUT
+      data.append("_method", "PUT"); 
       data.append("name", formData.name);
       data.append("description", formData.description);
-      data.append("price", formData.price);
-      // FIX: Use correct field name 'inStock' and send as 0 or 1
-      data.append("inStock", formData.inStock ? 1 : 0); 
+      data.append("price", numericPrice.toFixed(2));
+      data.append("inStock", formData.inStock ? 1 : 0);
 
-      if (image) data.append("image", image);
+      // Only append image if a new one is selected
+      if (image) {
+        data.append("image", image);
+      }
 
-      // FIX: Use axios.post with method spoofing for reliable file upload
-      await axios.post( 
-        `http://localhost:8082/api/products/${product.id}`,
+      await axios.post(
+        `${API_BASE_URL}/api/products/${product.id}`,
         data,
         {
           headers: {
-            Authorization: `${token}`,
-            // 'Content-Type': 'multipart/form-data' is set automatically
+            Authorization: `Bearer ${token}`,
             Accept: "application/json",
           },
         }
@@ -67,9 +72,9 @@ export default function AdminEditProduct({ isOpen, onClose, product, onUpdated }
       alert("Product updated successfully!");
       onClose();
     } catch (err) {
-      console.error("Update error:", err);
-      // Enhanced error logging for debugging
-      const errorMessage = err.response?.data?.message || "Failed to update product. Check console for details.";
+      console.error("Update error:", err.response || err);
+      const errorMessage =
+        err.response?.data?.message || "Failed to update product. Check console for details.";
       alert(errorMessage);
     } finally {
       setLoading(false);
@@ -107,6 +112,7 @@ export default function AdminEditProduct({ isOpen, onClose, product, onUpdated }
             <label>PRICE</label>
             <input
               type="number"
+              step="0.01"
               value={formData.price}
               onChange={e => updateField("price", e.target.value)}
               disabled={loading}
